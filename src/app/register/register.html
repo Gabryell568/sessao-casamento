@@ -1,0 +1,99 @@
+<div class="register-container">
+  <!-- Lado Esquerdo: Imagem Estática -->
+  <div class="image-section">
+    <div class="overlay"></div>
+    <div class="image-text">
+      <h2>Compartilhando histórias e presentes para a vida toda</h2>
+    </div>
+  </div>
+
+  <!-- Lado Direito: Container Reativo -->
+  <div class="form-section">
+    
+    <!-- Topo do Card de Cadastro (Ícone + Progresso) -->
+    <div class="form-header">
+      <div class="icon-rings">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#e06e73" stroke-width="1.5">
+          <circle cx="9" cy="12" r="5" />
+          <circle cx="15" cy="12" r="5" />
+        </svg>
+      </div>
+      
+      <!-- Progresso Dinâmico baseado na variável currentStep -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="(currentStep / 3) * 100"></div>
+        </div>
+        <span class="progress-text">{{ currentStep }}/3</span>
+      </div>
+    </div>
+
+    <!-- Formulário Principal -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div [ngSwitch]="currentStep">
+
+        <!-- ETAPA 1: Nomes -->
+        <main class="form-body" *ngSwitchCase="1">
+          <h3>Queremos conhecer vocês</h3>
+          <p>Como vocês querem ser chamados?</p>
+
+          <div class="input-group">
+            <input type="text" formControlName="nomeCasal" placeholder="Seu nome" class="minimal-input">
+          </div>
+          
+          <div class="ampersand">&</div>
+
+          <div class="input-group">
+            <input type="text" formControlName="nomeParceiro" placeholder="Nome do seu amor" class="minimal-input">
+          </div>
+
+          <button type="button" class="btn-continue" [disabled]="!isStep1Valid()" (click).="nextStep()">
+            Continuar
+          </button>
+        </main>
+
+        <!-- ETAPA 2: Data do Grande Dia -->
+        <main class="form-body" *ngSwitchCase="2">
+          <div class="title-with-back">
+            <span class="back-arrow" (click)="prevStep()">←</span>
+            <h3>Quando será o grande dia?</h3>
+          </div>
+          <p>Não se preocupem, vocês poderão alterar a data se precisarem!</p>
+
+          <div class="input-group text-center">
+            <!-- Input nativo estilizado como minimalista -->
+            <input type="date" formControlName="dataCasamento" class="minimal-input date-input">
+          </div>
+
+          <button type="button" class="btn-continue" [disabled]="!isStep2Valid()" (click)="nextStep()">
+            Continuar
+          </button>
+        </main>
+
+        <!-- ETAPA 3: Credenciais (E-mail e Senha) -->
+        <main class="form-body" *ngSwitchCase="3">
+          <div class="title-with-back">
+            <span class="back-arrow" (click)="prevStep()">←</span>
+            <h3>Para finalizar sua conta</h3>
+          </div>
+          <p>Insira os dados que usará para acessar o painel</p>
+
+          <div class="input-group">
+            <input type="email" formControlName="email" placeholder="E-mail de acesso" class="minimal-input">
+          </div>
+
+          <div class="input-group">
+            <input type="password" formControlName="senha" placeholder="Crie uma senha forte" class="minimal-input">
+          </div>
+
+          <button type="submit" class="btn-continue btn-submit" [disabled]="registerForm.invalid">
+            Concluir Cadastro
+          </button>
+        </main>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+

@@ -1,0 +1,63 @@
+<div class="login-container">
+
+  <!-- LADO ESQUERDO: Painel dinâmico com fotos alternando -->
+  <div class="brand-side" [style.background-image]="'url(' + imagensFundo[imagemAtivaIndex()] + ')'">
+    
+    <!-- Camada escura de leitura que contém todos os textos e botões -->
+    <div class="brand-overlay">
+        
+        <button class="back-button">← Voltar ao Início</button>
+
+        <div class="brand-content">
+            <h1>Insira seu e-mail e senha para acessar seu site</h1>
+        </div>
+
+        <span class="credits">EoGabs</span>
+
+    </div>
+
+  </div>
+
+  <!-- LADO DIREITO: Formulário de Login -->
+  <div class="form-side">
+    <div class="form-wrapper">
+      <h2 class="brand-title">Seu Casamento</h2>
+      <p class="brand-subtitle">Organize sua lista de casamento</p>
+
+      <form>
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <span class="icon">✉</span>
+            <input type="email" placeholder="seu@email.com">
+          </div>
+        </div>
+        
+
+        <div class="input-group">
+          <label>Senha</label>
+          <div class="input-wrapper">
+            <span class="icon">🔒</span>
+            <input type="password" placeholder="digite sua senha">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Entrar</button>
+      </form>
+
+      <div class="google-btn-container">
+  <button type="button" class="btn-google-circle" (click)="logarComGoogle()" title="Entrar com o Google">
+    <!-- Teste o caminho absoluto; se falhar no build novo do Angular, tente tirar a barra inicial: "imgs/google-icon.png" -->
+    <img src="/imgs/google-icon.png" alt="Google logo">
+  </button>
+</div>
+
+
+      <div class="register-section">
+        <p>Não tem conta?</p>
+        <a routerLink="/register" class="btn-register">Cadastre-se agora</a>
+      </div>
+    </div>
+  </div>
+
+</div>

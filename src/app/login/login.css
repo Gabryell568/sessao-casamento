@@ -1,0 +1,250 @@
+/* ==========================================================================
+   1. RESET GLOBAL E CONFIGURAÇÃO DA TELA (Garante altura total sem barras)
+   ========================================================================== */
+:host {
+  display: block;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Força o contêiner a ocupar toda a largura e altura visível do navegador */
+.login-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden; 
+}
+
+/* ==========================================================================
+   2. LADO ESQUERDO: IMAGEM DE FUNDO E TEXTO SOBREPOSTO
+   ========================================================================== */
+
+.brand-side {
+  flex: 1;
+  margin: 0; /* Margem apenas nas bordas externas, colado no meio */
+  height: calc(100vh - 30px);
+  border-radius: 0 0 100px 0;
+  overflow: hidden;
+  background-color: #7f7f7f;
+  box-sizing: border-box;
+
+  /* Configurações base para a imagem que virá do HTML */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.8s ease-in-out;
+}
+
+/* Camada escura de leitura que contém todos os textos e botões */
+.brand-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  box-sizing: border-box;
+}
+
+.brand-content {
+  width: 100%;
+}
+
+.back-button {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  backdrop-filter: blur(4px);
+}
+
+.brand-content h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #ffffff;
+}
+
+.credits {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  font-size: 12px;
+  opacity: 0.6;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. LADO DIREITO: CENTRALIZAÇÃO DO FORMULÁRIO (Corrigido sem barras)
+   ========================================================================== */
+.form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  margin: 15px 15px 15px 0; /* Margem apenas nas bordas externas, colado no meio */
+  height: calc(100vh - 30px);
+  border-radius: 0; /* Remove o arredondado estranho do topo */
+  box-sizing: border-box; /* Impede que o padding quebre a altura */
+  overflow: hidden;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.brand-title {
+  font-size: 36px;
+  color: #559c8d;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.brand-subtitle {
+  color: #777;
+  margin-bottom: 40px;
+  font-size: 15px;
+}
+
+/* Estilização dos Inputs */
+.input-group {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: none;
+  border-bottom: 1px solid black;
+  border-radius: none;
+  padding: 12px 14px;
+  background-color:transparent;
+}
+
+.input-wrapper .icon {
+  margin-right: 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+
+.input-wrapper input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background-color: transparent;
+}
+
+.input-wrapper placeholder {
+color: white
+}
+
+/* Botões e Links */
+.btn-submit {
+  width: 75%;
+  padding: 15px;
+  background-color: #c45b25;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #a84a1b;
+}
+
+.register-section p {
+  margin: 0 0 6px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.btn-register {
+  color: #c45b25;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-register:hover {
+  text-decoration: underline;
+}
+
+/* Container centralizado */
+.google-btn-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+/* Botão em formato circular */
+.btn-google-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;       /* Largura idêntica à altura para formar um círculo */
+  height: 50px;      /* Largura idêntica à altura para formar um círculo */
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 50%; /* Transforma o botão em círculo perfeito */
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+/* Efeitos visuais ao passar o mouse e clicar */
+.btn-google-circle:hover {
+  background-color: #f8fafc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-google-circle:active {
+  transform: scale(0.95);
+}
+
+/* Ajuste e centralização do ícone dentro do círculo */
+.btn-google-circle img {
+  width: 24px;  /* Tamanho ideal do ícone central */
+  height: 24px;
+  object-fit: contain;
+}
+
