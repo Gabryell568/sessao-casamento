@@ -1,11 +1,18 @@
 <div class="register-container">
   <!-- Lado Esquerdo: Imagem Estática -->
-  <div class="image-section">
-    <div class="overlay"></div>
-    <div class="image-text">
-      <h2>Compartilhando histórias e presentes para a vida toda</h2>
+     <!-- Lado Esquerdo: Imagem Dinâmica -->
+    <div class="image-section" [ngStyle]="{'background-image': 'url(' + getBackgroundImage() + ')'}">
+        <div class="overlay"></div>
+        <div class="image-text">
+            <!-- O título muda dinamicamente conforme o passo atual -->
+            <h2 *ngIf="currentStep === 1">Queremos conhecer vocês</h2>
+            <h2 *ngIf="currentStep === 2">Quando será o grande dia?</h2>
+            <h2 *ngIf="currentStep === 3">Insira seu e-mail e senha para acessar seu site</h2>
+            
+            <p>Compartilhando histórias e presentes para a vida toda</p>
+        </div>
     </div>
-  </div>
+
 
   <!-- Lado Direito: Container Reativo -->
   <div class="form-section">
@@ -47,10 +54,14 @@
             <input type="text" formControlName="nomeParceiro" placeholder="Nome do seu amor" class="minimal-input">
           </div>
 
-          <button type="button" class="btn-continue" [disabled]="!isStep1Valid()" (click).="nextStep()">
+          <button type="button" class="btn-continue" [disabled]="!isStep1Valid()" (click)="nextStep()">
             Continuar
           </button>
         </main>
+
+         <div class="login-redirect-container">
+            <p>Já tem uma conta? <a routerLink="/login" class="login-link">Entre agora</a></p>
+          </div>
 
         <!-- ETAPA 2: Data do Grande Dia -->
         <main class="form-body" *ngSwitchCase="2">
@@ -61,8 +72,8 @@
           <p>Não se preocupem, vocês poderão alterar a data se precisarem!</p>
 
           <div class="input-group text-center">
-            <!-- Input nativo estilizado como minimalista -->
-            <input type="date" formControlName="dataCasamento" class="minimal-input date-input">
+             <!-- Adicionado o [min]="minData" aqui para bloquear dias anteriores -->
+          <input type="date" formControlName="dataCasamento" [min]="minData" class="minimal-input date-input">
           </div>
 
           <button type="button" class="btn-continue" [disabled]="!isStep2Valid()" (click)="nextStep()">
@@ -78,6 +89,14 @@
           </div>
           <p>Insira os dados que usará para acessar o painel</p>
 
+          <!-- Botão do Google adicionado aqui -->
+      <div class="social-login-container">
+          <button type="button" class="btn-google" (click)="registerWithGoogle()">
+          <img src="/imgs/google-icon.png" alt="Google Logo" class="google-icon">
+            Inscrever-se com o Google
+          </button>
+      </div>
+
           <div class="input-group">
             <input type="email" formControlName="email" placeholder="E-mail de acesso" class="minimal-input">
           </div>
@@ -89,7 +108,9 @@
           <button type="submit" class="btn-continue btn-submit" [disabled]="registerForm.invalid">
             Concluir Cadastro
           </button>
+          
         </main>
+
 
       </div>
     </form>

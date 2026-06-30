@@ -3,6 +3,9 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { getAuth, provideAuth } from '@angular/fire/auth'; // Importações da autenticação
+import { provideHttpClient } from '@angular/common/http';
+
+
 
 
 const firebaseConfig = {
@@ -19,6 +22,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
-    provideAuth(() => getAuth()) // Ativa o serviço de autenticação
+    provideAuth(() => getAuth()), // Ativa o serviço de autenticação
+    provideHttpClient() // <-- Adicione esta linha aqui para liberar o uso do HTTP
   ]
 };

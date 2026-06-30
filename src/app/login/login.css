@@ -71,6 +71,12 @@
   cursor: pointer;
   font-size: 13px;
   backdrop-filter: blur(4px);
+  text-decoration: none;
+}
+
+.back-button a{
+  color: #fff !important;
+  text-decoration: none !important;
 }
 
 .brand-content h1 {

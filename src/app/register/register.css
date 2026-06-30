@@ -152,7 +152,7 @@
 
 .form-body h3 {
   font-size: 1.6rem;
-  color: #2d3748;
+  color: #559c8d;
   margin: 0 0 8px 0;
 }
 
@@ -220,4 +220,97 @@ form {
 .login-sessao{
     margin-top: 30px;
     outline: none;
+}
+/* Container que centraliza o botão na tela */
+.social-login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  width: 100%;
+}
+
+/* Estilização idêntica ao modelo da imagem */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Alinha o ícone no começo e o texto centralizado */
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid #dadce0;
+  border-radius: 4px; /* Cantos levemente suavizados igual à imagem */
+  padding: 0 16px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: 100%;
+  max-width: 280px; /* Mantém a largura alinhada com os campos de texto */
+  box-shadow: none; /* Remove a sombra forte para seguir o design clean da foto */
+}
+
+/* Efeito sutil ao passar o mouse */
+.btn-google:hover {
+  background-color: #f8f9fa;
+  border-color: #c3c6ca;
+}
+
+/* Força o tamanho e o espaçamento correto do ícone do Google */
+.google-icon {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  display: block;
+  margin-right: 24px; /* Cria o espaço exato entre o ícone e o texto */
+}
+
+/* Garante a centralização ótica do texto dentro do botão */
+.btn-google span {
+  display: inline-block;
+  flex-grow: 1;
+  text-align: center;
+  margin-right: 18px; /* Compensa o espaço do ícone para o texto ficar bem no meio */
+}
+/* Container que centraliza o texto na parte inferior */
+.login-redirect-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px; /* Cria um espaço confortável abaixo do botão Continuar */
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Estilização do texto cinza padrão */
+.login-redirect-container p {
+  color: #666;
+  margin: 0;
+}
+
+/* Link idêntico ao modelo da sua tela de login */
+.login-link {
+  color: #c06532; /* Tom laranja/marrom idêntico ao botão */
+  font-weight: 700; /* Deixa o texto em negrito */
+  text-decoration: none;
+  margin-left: 5px; /* Separa levemente a palavra do texto anterior */
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* Efeito sutil ao passar o mouse por cima */
+.login-link:hover {
+  color: #a34f22; /* Escurece levemente o tom */
+  text-decoration: underline; /* Adiciona o sublinhado clássico de link */
+}
+
+
+.image-section {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  /* Adiciona uma transição suave de meio segundo ao trocar as fotos */
+  transition: background-image 0.5s ease-in-out; 
 }
